@@ -1738,7 +1738,115 @@ g_table(["Data Check message", "What to do"], [
                                         "to Initiation."),
 ])
 row += 1
-g_section("6.  Project-management practices built into this workbook")
+g_section("6.  Reading the Dashboard and the Timeline")
+g_text("Everything on the Dashboard is calculated from the Projects, Milestones and Risks & Issues sheets at the "
+       "status date (Settings). Top row of cards, left to right, then the charts and lists below:",
+       color=TEXT, size=9.5)
+g_table(["Item", "What it shows - how to read it"], [
+    ("Total / Active / Completed / Not Started", "Number of projects by status. Active = In Progress, In Review, "
+                                                 "Rework or On Hold."),
+    ("Avg. progress (active)", "Average % Complete of the active projects that have dates, compared with their "
+                               "average Planned % - where they should be today if work ran evenly from start to end."),
+    ("SPI (schedule index)", "Work done / work planned to date for the active projects, weighted by duration. 1.00 = on "
+                             "plan; 0.88 = about 12% less done than planned. Red below 0.90, amber below 1.00."),
+    ("On Track / At Risk / Delayed", "Number of projects with each health (section 3) and their share of the open "
+                                     "projects."),
+    ("Due in next N days", "Open projects whose baseline End Date falls within the look-ahead window (Settings)."),
+    ("Open issues / Open risks", "Items on Risks & Issues that are not Closed. 'Rated High' = score 15 or more."),
+    ("Schedule health (doughnut)", "Health of all projects except Cancelled."),
+    ("Projects by status (bars)", "Number of projects in each status."),
+    ("Delivery pipeline (bars)", "Open projects by baseline End Date: Overdue (end date passed, not completed), this "
+                                 "month, the next four months, Later and No date. A tall Overdue or single-month bar "
+                                 "shows where the pressure is."),
+    ("Project status table", "The 15 most critical projects: Delayed first, then At Risk, On Track, Not Started and "
+                             "Completed, each sorted by priority and deadline. Planned = where it should be, Actual = "
+                             "% Complete, Var. = Actual minus Planned in percentage points (negative = behind), "
+                             "Deadline = days to the baseline end."),
+    ("Look-ahead", "Kick-offs, deliveries and milestones due in the look-ahead window, soonest first."),
+    ("Top open risks & issues", "The open risks and issues with the highest scores: rating, type, project and "
+                                "description."),
+    ("Yellow bar at the top", "Number of projects whose Data Check is not OK (section 5). Shown in green when "
+                              "all are OK."),
+    ("Timeline sheet", "One bar per project from start to end, coloured by health. Dark part = work done (% Complete); "
+                       "hatched = running past the baseline end; diamond = milestone; the week of the status date is "
+                       "marked in red."),
+])
+row += 1
+g_section("7.  Milestones, risks, team load and change requests")
+g_table(["Milestone status", "Meaning"], [
+    ("Achieved", "Actual date entered, on or before the planned date."),
+    ("Achieved late", "Actual date entered, after the planned date."),
+    ("Overdue", "Planned date has passed and no actual date is entered."),
+    ("Due soon", "Due within the look-ahead window (Settings)."),
+    ("Upcoming", "Due later than the look-ahead window."),
+    ("No date", "No planned date entered yet."),
+], fills=[(HEALTH[k][1], HEALTH[k][2]) if k else None
+          for k in ("Completed", "At Risk", "Delayed", "At Risk", "Not Started", None)])
+row += 1
+g_table(["Risks & Issues", "Meaning"], [
+    ("Risk", "Something that might happen and would hurt the project, e.g. a key animator may leave."),
+    ("Issue", "A problem happening now, e.g. the client has not sent the content. Use probability 5."),
+    ("Assumption", "Something the plan takes as true that is not confirmed, e.g. the venue is available for filming."),
+    ("Dependency", "Something the project needs from others, e.g. approved text from the curriculum team."),
+    ("Score and rating", "Score = Probability x Impact (1-25). High = 15-25, Medium = 8-14, Low = 1-7. The scale "
+                         "for each is in the column notes on the Risks & Issues sheet."),
+    ("Status", "Open = no action yet; In Progress = response under way; Monitoring = response done, still watching; "
+               "Closed = no longer a concern (drops off the Dashboard)."),
+])
+row += 1
+g_table(["Team load status", "Meaning"], [
+    ("Available", "Leads fewer active projects than their capacity (load below 100%)."),
+    ("At capacity", "Leads exactly as many active projects as their capacity (100%)."),
+    ("Over-allocated", "Leads more active projects than their capacity: rebalance or re-plan."),
+], fills=[(HEALTH[k][1], HEALTH[k][2]) for k in ("On Track", "At Risk", "Delayed")])
+row += 1
+g_text("Change Log: log a change when it is requested (Decision = Pending) and record the decision later. Only an "
+       "approved change updates the Projects sheet. Schedule Impact = days the end date moves (+ later, - earlier).",
+       color=TEXT, size=9.5)
+g_table(["Change Type", "Use it when", "Example"], [
+    ("Scope", "What will be delivered changes: content added, removed or changed.",
+     "Two extra scenes added; the Arabic voice-over dropped."),
+    ("Schedule", "A start, end or milestone date moves, with the same deliverable.",
+     "End date moved from 31 Jan to 28 Feb because the reviewer is away."),
+    ("Resource", "People, budget, equipment or suppliers change.",
+     "Project paused until the budget is approved; an external studio hired."),
+    ("Quality", "The required standard or acceptance criteria change.",
+     "Video required in 4K instead of HD; captions added for accessibility."),
+    ("Baseline", "The whole plan is reset: management approves new baseline Start and End dates.",
+     "Project re-planned after a three-month hold. Update Start and End Date on Projects."),
+    ("Other", "Anything that fits none of the above.",
+     "Project moved to another program; project lead changed; project cancelled."),
+], col_spans=[(3, 3), (4, 5), (6, 7)])
+row += 1
+g_section("8.  Common questions")
+g_table(["Question", "Answer"], [
+    ("A name or item is missing from a dropdown.", "Add it first: people on the Team sheet; deliverable types, phases "
+                                                   "and programs on Settings. Lead and Program also accept typed values."),
+    ("Excel rejects a date, or a date shows as a number.", "Type the date in your computer's date format, e.g. "
+                                                           "15/12/2026. If it shows as a number, format the cell as "
+                                                           "a date (Home > Number format > Short Date)."),
+    ("Excel rejects my % Complete.", "Type it with the % sign (75%) or as a decimal (0.75)."),
+    ("How do I remove a project?", "Set Status to Cancelled to keep the history, or clear its white cells. "
+                                   "Never delete the row."),
+    ("Can I insert rows or columns?", "No - use the next empty row. Capacity: 60 projects, 100 milestones, 50 risks "
+                                      "and issues, 25 team members, 50 change requests."),
+    ("A project finished. What do I change?", "Status = Completed, % Complete = 100%, Phase = Closed, and the real "
+                                              "finish date in Forecast / Actual End. Keep the baseline End Date: the "
+                                              "difference is shown as Slip."),
+    ("Management approved a new end date.", "Log it in the Change Log as Approved, then update the baseline End Date "
+                                            "on Projects (and clear Forecast / Actual End if it is now the same)."),
+    ("Health looks wrong for a project.", "Check its dates, % Complete and Status against the rules in section 3. "
+                                          "If your judgement still differs, use Health Override and explain why in "
+                                          "Notes."),
+    ("The Dashboard does not change.", "Check Settings > Status date (blank = today). In Excel set Formulas > "
+                                       "Calculation Options > Automatic; if the file opened in Protected View, "
+                                       "click Enable Editing."),
+    ("Can I filter or sort?", "Use the filter buttons in the header rows to look at a subset, then clear the filter. "
+                              "No need to sort: the Dashboard and Timeline sort automatically."),
+    ("What is the hidden Calc sheet?", "Helper calculations for the Dashboard and Timeline. Do not unhide or edit it."),
+])
+row += 1
+g_section("9.  Project-management practices built into this workbook")
 g_table(["Practice", "Where"], [
     ("Single source of truth", "One register (Projects) feeds every view; no copy-pasting between reports."),
     ("Baseline vs. forecast", "Baseline End Date is kept; slips are shown separately (Slip, hatched bars)."),
@@ -1753,7 +1861,7 @@ g_table(["Practice", "Where"], [
     ("Working calendar", "Weekend and public holidays drive working-days-left."),
 ])
 row += 1
-g_section("7.  Sample data - starting your own plan")
+g_section("10.  Sample data - starting your own plan")
 g_text("The template is filled with fictional sample data (Project Alpha to Project Mike, Team Member 1 to 5, "
        "and 'Sample:' milestones, risks and change requests) so you can see how every view looks. "
        "To start your own plan, select these ranges and press Delete (do not delete rows or columns):",

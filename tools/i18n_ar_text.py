@@ -359,8 +359,11 @@ UI = {
     "3.  How Health (RAG) is calculated - checked in this order": "3.  كيف يُحسب مؤشر الحالة (RAG) - يُفحص بهذا الترتيب",
     "4.  Status, phase, priority and key terms": "4.  الحالة والمرحلة والأولوية والمصطلحات الرئيسية",
     "5.  Data Check - keeping the register complete and consistent": "5.  فحص البيانات - إبقاء السجل مكتملًا ومتسقًا",
-    "6.  Project-management practices built into this workbook": "6.  ممارسات إدارة المشاريع المضمّنة في هذا المصنف",
-    "7.  Sample data - starting your own plan": "7.  البيانات النموذجية - بدء خطتك الخاصة",
+    "6.  Reading the Dashboard and the Timeline": "6.  قراءة لوحة المعلومات والجدول الزمني",
+    "7.  Milestones, risks, team load and change requests": "7.  المعالم والمخاطر وأعباء الفريق وطلبات التغيير",
+    "8.  Common questions": "8.  أسئلة شائعة",
+    "9.  Project-management practices built into this workbook": "9.  ممارسات إدارة المشاريع المضمّنة في هذا المصنف",
+    "10.  Sample data - starting your own plan": "10.  البيانات النموذجية - بدء خطتك الخاصة",
     "Everything visual is automatic. You only maintain the white cells on Projects (plus Milestones, Risks & Issues, Team and Change Log when needed).":
         "كل ما هو مرئي يتحدث تلقائيًا. أنت تحدّث فقط الخلايا البيضاء في ورقة المشاريع (ومعها المعالم والمخاطر "
         "والمشكلات والفريق وسجل التغييرات عند الحاجة).",
@@ -546,6 +549,149 @@ UI = {
     "Not Started but phase under way": "لم يبدأ والمرحلة متقدمة",
     "If work has begun, set Status to In Progress; otherwise set Phase back to Initiation.":
         "إذا بدأ العمل فاجعل الحالة قيد التنفيذ، وإلا فأعد المرحلة إلى البدء.",
+    # guide: reading the dashboard
+    "Everything on the Dashboard is calculated from the Projects, Milestones and Risks & Issues sheets at the status date (Settings). Top row of cards, left to right, then the charts and lists below:":
+        "كل ما في لوحة المعلومات يُحسب من أوراق المشاريع والمعالم والمخاطر والمشكلات في تاريخ الحالة (الإعدادات). "
+        "البطاقات العلوية بالترتيب، ثم الرسوم والقوائم أسفلها:",
+    "Item": "البند", "What it shows - how to read it": "ما يعرضه - وكيف تقرؤه",
+    "Total / Active / Completed / Not Started": "الإجمالي / النشطة / المكتملة / لم تبدأ",
+    "Number of projects by status. Active = In Progress, In Review, Rework or On Hold.":
+        "عدد المشاريع حسب الحالة. النشطة = قيد التنفيذ أو قيد المراجعة أو إعادة عمل أو معلّق.",
+    "Avg. progress (active)": "متوسط الإنجاز (النشطة)",
+    "Average % Complete of the active projects that have dates, compared with their average Planned % - where they should be today if work ran evenly from start to end.":
+        "متوسط نسبة الإنجاز للمشاريع النشطة التي لها تواريخ، مقارنةً بمتوسط النسبة المخططة لها - أي أين يجب أن "
+        "تكون اليوم لو سار العمل بانتظام من البداية إلى النهاية.",
+    "SPI (schedule index)": "مؤشر أداء الجدول (SPI)",
+    "Work done / work planned to date for the active projects, weighted by duration. 1.00 = on plan; 0.88 = about 12% less done than planned. Red below 0.90, amber below 1.00.":
+        "العمل المنجز ÷ العمل المخطط حتى الآن للمشاريع النشطة، مرجّحًا بالمدة. 1.00 = وفق الخطة، و0.88 = أُنجز نحو "
+        "12% أقل من المخطط. أحمر تحت 0.90، وبرتقالي تحت 1.00.",
+    "On Track / At Risk / Delayed": "ضمن المسار / معرّض للخطر / متأخر",
+    "Number of projects with each health (section 3) and their share of the open projects.":
+        "عدد المشاريع في كل مؤشر حالة (القسم 3) ونسبتها من المشاريع المفتوحة.",
+    "Due in next N days": "مستحق خلال N يومًا",
+    "Open projects whose baseline End Date falls within the look-ahead window (Settings).":
+        "المشاريع المفتوحة التي يقع تاريخ انتهائها (خط الأساس) ضمن فترة النظرة المستقبلية (الإعدادات).",
+    "Open issues / Open risks": "المشكلات المفتوحة / المخاطر المفتوحة",
+    "Items on Risks & Issues that are not Closed. 'Rated High' = score 15 or more.":
+        "بنود ورقة المخاطر والمشكلات غير المغلقة. 'بخطورة عالية' = درجة 15 أو أكثر.",
+    "Schedule health (doughnut)": "مؤشر حالة الجدول (الرسم الدائري)",
+    "Health of all projects except Cancelled.": "مؤشر حالة جميع المشاريع عدا الملغاة.",
+    "Projects by status (bars)": "المشاريع حسب الحالة (أعمدة)",
+    "Number of projects in each status.": "عدد المشاريع في كل حالة.",
+    "Delivery pipeline (bars)": "خط التسليم (أعمدة)",
+    "Open projects by baseline End Date: Overdue (end date passed, not completed), this month, the next four months, Later and No date. A tall Overdue or single-month bar shows where the pressure is.":
+        "المشاريع المفتوحة حسب تاريخ الانتهاء (خط الأساس): متجاوز الموعد (انقضى تاريخ الانتهاء ولم يكتمل)، والشهر "
+        "الحالي، والأشهر الأربعة التالية، ولاحقًا، وبلا تاريخ. العمود المرتفع في متجاوز الموعد أو في شهر واحد "
+        "يبيّن موضع الضغط.",
+    "Project status table": "جدول حالة المشاريع",
+    "The 15 most critical projects: Delayed first, then At Risk, On Track, Not Started and Completed, each sorted by priority and deadline. Planned = where it should be, Actual = % Complete, Var. = Actual minus Planned in percentage points (negative = behind), Deadline = days to the baseline end.":
+        "أهم 15 مشروعًا: المتأخرة أولًا، ثم المعرّضة للخطر، فضمن المسار، فلم تبدأ، فالمكتملة، وكلٌّ مرتب حسب الأولوية "
+        "والموعد النهائي. المخطط = أين يجب أن يكون، والفعلي = نسبة الإنجاز، والانحراف = الفعلي ناقص المخطط بالنقاط "
+        "المئوية (السالب = متأخر)، والموعد النهائي = الأيام المتبقية حتى نهاية خط الأساس.",
+    "Kick-offs, deliveries and milestones due in the look-ahead window, soonest first.":
+        "الانطلاقات والتسليمات والمعالم المستحقة ضمن فترة النظرة المستقبلية، الأقرب أولًا.",
+    "Top open risks & issues": "أهم المخاطر والمشكلات المفتوحة",
+    "The open risks and issues with the highest scores: rating, type, project and description.":
+        "المخاطر والمشكلات المفتوحة ذات الدرجات الأعلى: التصنيف والنوع والمشروع والوصف.",
+    "Yellow bar at the top": "الشريط الأصفر في الأعلى",
+    "Number of projects whose Data Check is not OK (section 5). Shown in green when all are OK.":
+        "عدد المشاريع التي فحص بياناتها ليس سليمًا (القسم 5). ويظهر باللون الأخضر عندما تكون كلها سليمة.",
+    "Timeline sheet": "ورقة الجدول الزمني",
+    "One bar per project from start to end, coloured by health. Dark part = work done (% Complete); hatched = running past the baseline end; diamond = milestone; the week of the status date is marked in red.":
+        "شريط لكل مشروع من البداية إلى النهاية بلون مؤشر حالته. الجزء الداكن = العمل المنجز (نسبة الإنجاز)، "
+        "والمخطط = تجاوز نهاية خط الأساس، والمعيّن = معلم، وأسبوع تاريخ الحالة مميّز باللون الأحمر.",
+    # guide: milestones, risks, team, change log
+    "Milestone status": "حالة المعلم",
+    "Actual date entered, on or before the planned date.": "أُدخل التاريخ الفعلي، في التاريخ المخطط أو قبله.",
+    "Actual date entered, after the planned date.": "أُدخل التاريخ الفعلي، بعد التاريخ المخطط.",
+    "Planned date has passed and no actual date is entered.": "انقضى التاريخ المخطط ولم يُدخل تاريخ فعلي.",
+    "Due within the look-ahead window (Settings).": "مستحق ضمن فترة النظرة المستقبلية (الإعدادات).",
+    "Due later than the look-ahead window.": "مستحق بعد فترة النظرة المستقبلية.",
+    "No planned date entered yet.": "لم يُدخل تاريخ مخطط بعد.",
+    "Something that might happen and would hurt the project, e.g. a key animator may leave.":
+        "أمر قد يحدث فيضر بالمشروع، مثل احتمال مغادرة رسّام تحريك رئيسي.",
+    "A problem happening now, e.g. the client has not sent the content. Use probability 5.":
+        "مشكلة تحدث الآن، مثل عدم إرسال العميل للمحتوى. استخدم الاحتمالية 5.",
+    "Something the plan takes as true that is not confirmed, e.g. the venue is available for filming.":
+        "أمر تفترض الخطة صحته ولم يتأكد بعد، مثل توفر موقع التصوير.",
+    "Something the project needs from others, e.g. approved text from the curriculum team.":
+        "أمر يحتاجه المشروع من جهة أخرى، مثل النص المعتمد من فريق المناهج.",
+    "Score and rating": "الدرجة والتصنيف",
+    "Score = Probability x Impact (1-25). High = 15-25, Medium = 8-14, Low = 1-7. The scale for each is in the column notes on the Risks & Issues sheet.":
+        "الدرجة = الاحتمالية × الأثر (1-25). عالية = 15-25، ومتوسطة = 8-14، ومنخفضة = 1-7. مقياس كلٍّ منهما في "
+        "ملاحظات الأعمدة بورقة المخاطر والمشكلات.",
+    "Open = no action yet; In Progress = response under way; Monitoring = response done, still watching; Closed = no longer a concern (drops off the Dashboard).":
+        "مفتوح = لم يُتخذ إجراء بعد، وقيد التنفيذ = الاستجابة جارية، وتحت المراقبة = نُفذت الاستجابة وما زالت المتابعة "
+        "قائمة، ومغلق = لم يعد مصدر قلق (يختفي من لوحة المعلومات).",
+    "Team load status": "حالة تحميل الفريق",
+    "Leads fewer active projects than their capacity (load below 100%).":
+        "يقود مشاريع نشطة أقل من طاقته (التحميل أقل من 100%).",
+    "Leads exactly as many active projects as their capacity (100%).":
+        "يقود عددًا من المشاريع النشطة يساوي طاقته تمامًا (100%).",
+    "Leads more active projects than their capacity: rebalance or re-plan.":
+        "يقود مشاريع نشطة أكثر من طاقته: أعد توزيع العمل أو التخطيط.",
+    "Change Log: log a change when it is requested (Decision = Pending) and record the decision later. Only an approved change updates the Projects sheet. Schedule Impact = days the end date moves (+ later, - earlier).":
+        "سجل التغييرات: سجّل التغيير عند طلبه (القرار = قيد الانتظار) ثم دوّن القرار لاحقًا. التغيير المعتمد وحده "
+        "يُحدَّث في ورقة المشاريع. الأثر على الجدول = عدد الأيام التي يتحرك بها تاريخ الانتهاء (+ تأخير، - تقديم).",
+    "Use it when": "استخدمه عندما",
+    "What will be delivered changes: content added, removed or changed.": "يتغير ما سيُسلَّم: إضافة محتوى أو حذفه أو تعديله.",
+    "Two extra scenes added; the Arabic voice-over dropped.": "إضافة مشهدين، أو إلغاء التعليق الصوتي العربي.",
+    "A start, end or milestone date moves, with the same deliverable.": "يتحرك تاريخ بدء أو انتهاء أو معلم مع بقاء المُخرَج نفسه.",
+    "End date moved from 31 Jan to 28 Feb because the reviewer is away.": "نقل تاريخ الانتهاء من 31 يناير إلى 28 فبراير لغياب المراجع.",
+    "People, budget, equipment or suppliers change.": "يتغير الأشخاص أو الميزانية أو المعدات أو الموردون.",
+    "Project paused until the budget is approved; an external studio hired.":
+        "إيقاف المشروع حتى اعتماد الميزانية، أو التعاقد مع استوديو خارجي.",
+    "The required standard or acceptance criteria change.": "يتغير المستوى المطلوب أو معايير القبول.",
+    "Video required in 4K instead of HD; captions added for accessibility.":
+        "طلب الفيديو بدقة 4K بدل HD، أو إضافة ترجمة نصية لتيسير الوصول.",
+    "The whole plan is reset: management approves new baseline Start and End dates.":
+        "تُعاد الخطة كلها: تعتمد الإدارة تاريخي بدء وانتهاء جديدين لخط الأساس.",
+    "Project re-planned after a three-month hold. Update Start and End Date on Projects.":
+        "إعادة تخطيط المشروع بعد توقف ثلاثة أشهر. حدّث تاريخي البدء والانتهاء في ورقة المشاريع.",
+    "Anything that fits none of the above.": "أي تغيير لا يندرج تحت ما سبق.",
+    "Project moved to another program; project lead changed; project cancelled.":
+        "نقل المشروع إلى برنامج آخر، أو تغيير مسؤول المشروع، أو إلغاء المشروع.",
+    # guide: common questions
+    "Question": "السؤال", "Answer": "الإجابة",
+    "A name or item is missing from a dropdown.": "اسم أو بند غير موجود في القائمة المنسدلة.",
+    "Add it first: people on the Team sheet; deliverable types, phases and programs on Settings. Lead and Program also accept typed values.":
+        "أضفه أولًا: الأشخاص في ورقة الفريق، وأنواع المُخرَجات والمراحل والبرامج في الإعدادات. ويقبل حقلا المسؤول "
+        "والبرنامج الكتابة المباشرة أيضًا.",
+    "Excel rejects a date, or a date shows as a number.": "يرفض Excel التاريخ، أو يظهر التاريخ رقمًا.",
+    "Type the date in your computer's date format, e.g. 15/12/2026. If it shows as a number, format the cell as a date (Home > Number format > Short Date).":
+        "اكتب التاريخ بصيغة التاريخ في جهازك، مثل 15/12/2026. وإذا ظهر رقمًا فنسّق الخلية كتاريخ (الصفحة الرئيسية > "
+        "تنسيق الأرقام > تاريخ قصير).",
+    "Excel rejects my % Complete.": "يرفض Excel نسبة الإنجاز.",
+    "Type it with the % sign (75%) or as a decimal (0.75).": "اكتبها مع علامة % (75%) أو كعدد عشري (0.75).",
+    "How do I remove a project?": "كيف أحذف مشروعًا؟",
+    "Set Status to Cancelled to keep the history, or clear its white cells. Never delete the row.":
+        "اجعل حالته ملغى ليبقى في السجل، أو امسح خلاياه البيضاء. لا تحذف الصف أبدًا.",
+    "Can I insert rows or columns?": "هل أستطيع إدراج صفوف أو أعمدة؟",
+    "No - use the next empty row. Capacity: 60 projects, 100 milestones, 50 risks and issues, 25 team members, 50 change requests.":
+        "لا - استخدم أول صف فارغ. السعة: 60 مشروعًا، و100 معلم، و50 خطرًا ومشكلة، و25 عضوًا في الفريق، و50 طلب تغيير.",
+    "A project finished. What do I change?": "انتهى مشروع. ماذا أغيّر؟",
+    "Status = Completed, % Complete = 100%, Phase = Closed, and the real finish date in Forecast / Actual End. Keep the baseline End Date: the difference is shown as Slip.":
+        "الحالة = مكتمل، ونسبة الإنجاز = 100%، والمرحلة = مغلق، وتاريخ الانتهاء الحقيقي في الانتهاء المتوقع / الفعلي. "
+        "أبقِ تاريخ الانتهاء (خط الأساس) كما هو: يظهر الفرق في عمود الانزلاق.",
+    "Management approved a new end date.": "اعتمدت الإدارة تاريخ انتهاء جديدًا.",
+    "Log it in the Change Log as Approved, then update the baseline End Date on Projects (and clear Forecast / Actual End if it is now the same).":
+        "سجّله في سجل التغييرات بقرار معتمد، ثم حدّث تاريخ الانتهاء (خط الأساس) في ورقة المشاريع (وامسح الانتهاء "
+        "المتوقع / الفعلي إن أصبح مطابقًا له).",
+    "Health looks wrong for a project.": "مؤشر حالة مشروع يبدو غير صحيح.",
+    "Check its dates, % Complete and Status against the rules in section 3. If your judgement still differs, use Health Override and explain why in Notes.":
+        "راجع تواريخه ونسبة إنجازه وحالته وفق القواعد في القسم 3. وإن ظل تقديرك مختلفًا فاستخدم تجاوز مؤشر الحالة "
+        "ووضّح السبب في الملاحظات.",
+    "The Dashboard does not change.": "لوحة المعلومات لا تتغير.",
+    "Check Settings > Status date (blank = today). In Excel set Formulas > Calculation Options > Automatic; if the file opened in Protected View, click Enable Editing.":
+        "راجع الإعدادات > تاريخ الحالة (فارغ = اليوم). وفي Excel اختر الصيغ > خيارات الحساب > تلقائي، وإذا فُتح الملف "
+        "في طريقة العرض المحمية فانقر تمكين التحرير.",
+    "Can I filter or sort?": "هل أستطيع التصفية أو الفرز؟",
+    "Use the filter buttons in the header rows to look at a subset, then clear the filter. No need to sort: the Dashboard and Timeline sort automatically.":
+        "استخدم أزرار التصفية في صفوف العناوين لعرض جزء من البيانات ثم امسح التصفية. ولا حاجة إلى الفرز: لوحة "
+        "المعلومات والجدول الزمني يُرتَّبان تلقائيًا.",
+    "What is the hidden Calc sheet?": "ما ورقة حسابات المخفية؟",
+    "Helper calculations for the Dashboard and Timeline. Do not unhide or edit it.":
+        "حسابات مساعدة للوحة المعلومات والجدول الزمني. لا تُظهرها ولا تعدّلها.",
 }
 
 TRANSLATIONS = {}

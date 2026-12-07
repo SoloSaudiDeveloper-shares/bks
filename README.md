@@ -21,7 +21,7 @@ identical to the English version. The sheets are: لوحة المعلومات، 
 | Team | Team list (feeds the Lead/Owner dropdowns) and workload against capacity |
 | Change Log | Change control and re-baselining record |
 | Settings | Status date, reporting period, RAG thresholds, weekend, holidays, dropdown lists |
-| Guide | How to use it, health rules, status and phase definitions, Data Check rules |
+| Guide | How to use it, health rules, status and phase definitions, Data Check rules, reading the Dashboard, milestone / risk / change-type reference, common questions |
 
 ### Starting your own plan
 
